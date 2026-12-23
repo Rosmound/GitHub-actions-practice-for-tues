@@ -1,20 +1,27 @@
 name: Deploy Infrastructure with Terraform 
 
+# Triggers to make the workflow run on GITHUB
 on:
+# run workflow when code is pushed to the repo (main branch)
   push:
     branches:
       - main
+# Manually trigger workflow in the guthub website     
   workflow_dispatch:
 
+#What is guthub actions allowed to do to the repo? (read contents only)
 permissions:
   contents: read
 
 jobs:
+# check code and generate the execution pla
   plan:
+# The name of the job and the OS for the runner
     name: Terraform Plan
     runs-on: ubuntu-24.04
 
     steps:
+    # Copy our repo code onto the runner
       - name: Checkout
         uses: actions/checkout@v7
 
