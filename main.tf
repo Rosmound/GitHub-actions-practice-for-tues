@@ -12,7 +12,7 @@ terraform {
   backend "s3" {
     bucket       = "seir-tfstate-137808120924-rosbailey"
     key          = "actions/state"
-    region       = "us-east-1"
+    region       = "eu-west-1"
     use_lockfile = true
     encrypt      = true
   }
